@@ -241,3 +241,11 @@ This one works
 $ git diff --name-only | while read f; do   git diff -w -- "$f" | grep -q '^[+-]' || echo "$f"; done
 index.js
 ```
+
+# Git credentials
+
+```
+$ sed -E 's#(https?://)[^@]+@#\1***@#' ~/.git-credentials
+$ git -c credential.helper= push origin HEAD
+$ git config --show-origin --get-all credential.helper
+```
